@@ -26,21 +26,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # `armature-testkit` is `publish = false`, so this crate's dev-dependency on
-      # it cannot come from the registry. It is the one sibling that still has to
-      # be present on disk; everything else resolves from crates.io.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: armature-framework/armature-testkit
-          # Pinned for the same reason as in test.yml.
-          ref: develop
-          path: armature-testkit
-          persist-credentials: false
-      - name: Move the checkout beside this crate
-        run: |
-          mkdir -p ../armature-testkit
-          cp -r armature-testkit/. ../armature-testkit/
-          rm -rf armature-testkit
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: stable
