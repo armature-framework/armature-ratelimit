@@ -50,7 +50,9 @@ tokio-test = "0.4"
 # Docker-backed Redis for the Redis-store regression tests. Self-skips when
 # Docker is unavailable (see `skip_if_no_docker!`), so the default `cargo test`
 # never requires a container.
-armature-testkit = { path = "../armature-testkit", features = ["containers"] }
+# Unpublished, so it comes from git. A path to a sibling checkout stops
+# Dependabot from reading this manifest. Cargo drops the entry on publish.
+armature-testkit = { git = "https://github.com/armature-framework/armature-testkit", branch = "develop", features = ["containers"] }
 # Provides `armature::Application` for tests/application.rs; the version is also bumped weekly by framework-skew.yml.
 armature-framework = { version = "0.10", default-features = false }
 
