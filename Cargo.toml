@@ -6,8 +6,8 @@ rust-version = "1.100"
 autobenches = false  # Disable auto-discovery, use explicit [[bench]] only
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
 license = "Apache-2.0"
-repository = "https://github.com/quinnjr/armature-ratelimit"
-homepage = "https://quinnjr.github.io/armature"
+repository = "https://github.com/armature-framework/armature-ratelimit"
+homepage = "https://armature-framework.github.io/armature"
 description = "Rate limiting middleware for Armature framework with multiple algorithms and storage backends"
 keywords = ["rate-limiting", "middleware", "throttle", "api", "web"]
 categories = ["web-programming", "network-programming"]
@@ -50,7 +50,11 @@ tokio-test = "0.4"
 # Docker-backed Redis for the Redis-store regression tests. Self-skips when
 # Docker is unavailable (see `skip_if_no_docker!`), so the default `cargo test`
 # never requires a container.
-armature-testkit = { path = "../armature-testkit", features = ["containers"] }
+# Unpublished, so it comes from git. A path to a sibling checkout stops
+# Dependabot from reading this manifest. Cargo drops the entry on publish.
+armature-testkit = { git = "https://github.com/armature-framework/armature-testkit", branch = "develop", features = ["containers"] }
+# Provides `armature::Application` for tests/application.rs; the version is also bumped weekly by framework-skew.yml.
+armature-framework = { version = "0.10", default-features = false }
 
 # Explicit bench targets only: a stray file under benches/ should not silently
 # become a target.
